@@ -1,16 +1,27 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import VisitSection from '../components/VisitSection.astro';
+import ProductsSection from '../components/ProductsSection.astro';
+import BeansSection from '../components/BeansSection.astro';
+import StorySection from '../components/StorySection.astro';
+import PhilosophySection from '../components/PhilosophySection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Blazak Coffee: roastery kopi robusta wine di Kalibaru"
+  description="Roastery kopi di Kalibaru, Banyuwangi dengan produk unggulan kopi robusta proses wine, bisa dikunjungi langsung atau dipesan secara online."
+  ogDescription="Kopi robusta proses wine dan biji sangrai segar dari Kalibaru, Banyuwangi."
+>
+  <SiteHeader />
+  <main id="top">
+    <HeroSection />
+    <VisitSection />
+    <ProductsSection />
+    <BeansSection />
+    <StorySection />
+    <PhilosophySection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

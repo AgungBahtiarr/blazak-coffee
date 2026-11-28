@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { PRODUCTS, buildWhatsAppUrl } from '../data/roastery';
+---
+<section class="section ground-surface" id="products" aria-labelledby="products-h">
+  <div class="wrap">
+    <div class="section-head--split">
+      <div>
+        <h2 id="products-h">Produk kopi Blazak</h2>
+        <p>Tersedia dalam biji utuh atau giling sesuai alat seduh Anda.</p>
+      </div>
+      <a class="link" href="#beans">Lihat menu seduh</a>
+    </div>
+    <div class="grid">
+      {PRODUCTS.map((product) => (
+        <article class="card card--row product-card span-4">
+          <div class="panel panel--top panel--wide">
+            <Image
+              src={product.image}
+              widths={[480, 800]}
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              alt={product.imgAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3>{product.name}</h3>
+          <p>{product.description}</p>
+          <div class="product-card__meta">
+            <span class="t-small muted">{product.weight}</span>
+            <span class="product-card__price" data-assumed>{product.price}</span>
+          </div>
+          <a
+            class="card__link"
+            href={buildWhatsAppUrl(`Halo Blazak Coffee, saya ingin memesan ${product.name} (${product.price}).`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pesan varian ini
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 6h7M6 2.5 9.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

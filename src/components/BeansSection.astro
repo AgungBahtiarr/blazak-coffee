@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import trierImg from '../assets/img/photo-m147143894-1200.webp';
+import pourOverImg from '../assets/img/photo-m61713103.webp';
+import { BREW_MENU, ROAST_BEANS } from '../data/roastery';
+---
+<section class="section" id="beans" style="--hm: 2" aria-labelledby="beans-h">
+  <div class="wrap">
+    <div class="section-head--split">
+      <div>
+        <h2 id="beans-h">Biji sangrai pilihan</h2>
+        <p>Sangrai segar tiap minggu, bisa beli di tempat atau kirim online.</p>
+      </div>
+      <a class="link" href="#order">Tanya stok &amp; grosir</a>
+    </div>
+    <div class="grid grid--top">
+      <div class="span-3">
+        <p class="t-label">Varian Lain &amp; Grosir</p>
+        <ul class="rows">
+          {ROAST_BEANS.map((item) => (
+            <li>
+              <span class="rows__name">
+                {item.name}
+                <small>{item.detail}</small>
+              </span>
+              <span class="rows__value" data-assumed>{item.price}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="span-3 start-4">
+        <p class="t-label">Seduh di Tempat</p>
+        <ul class="rows">
+          {BREW_MENU.map((item) => (
+            <li>
+              <span class="rows__name">
+                {item.name}
+                <small>{item.detail}</small>
+              </span>
+              <span class="rows__value" data-assumed>{item.price}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="span-6 start-7 pair-grid">
+        <a class="frame" href="#story">
+          <Image
+            class="frame__img"
+            src={trierImg}
+            widths={[480, 960, 1200]}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+            alt="Alat pengambil sampel biji kopi ditarik dari drum roaster"
+            loading="lazy"
+            decoding="async"
+            data-source="library-057"
+            data-subject="roast"
+            style="object-position: 50% 50%"
+          />
+        </a>
+        <a class="frame" href="#story">
+          <Image
+            class="frame__img"
+            src={pourOverImg}
+            widths={[480, 960, 1280]}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+            alt="Kopi filter menetes ke server kaca di atas timbangan"
+            loading="lazy"
+            decoding="async"
+            data-source="library-057"
+            data-subject="bar"
+            style="object-position: 58% 45%"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

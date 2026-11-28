@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import sortingImg from '../assets/img/photo-m62054123.webp';
+import { OPENING_HOURS, SITE } from '../data/roastery';
+---
+<section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <h2 id="visit-h">Kunjungi roastery</h2>
+    <p class="type-moment">{SITE.shortAddress}</p>
+    <div class="grid grid--top">
+      <div class="span-6 stack-4">
+        <p class="t-label">Alamat</p>
+        <address style="font-style: normal; font-size: 20px; line-height: 1.5;">{SITE.address}</address>
+        <p class="t-body muted">Beli biji sangrai langsung di tempat atau cicip seduhan harian kami.</p>
+        <p class="t-label">Jam buka</p>
+        <dl class="hours" data-assumed>
+          {OPENING_HOURS.map((row) => (
+            <>
+              <dt>{row.days}</dt>
+              <dd>{row.time}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+      <figure class="pl-photo span-6 start-7" style="--pl-r: 1.33">
+        <Image
+          src={sortingImg}
+          widths={[500, 960, 1280]}
+          sizes="(max-width: 1023px) 100vw, 50vw"
+          alt="Tangan menyortir biji kopi hijau di dalam keranjang lebar"
+          loading="lazy"
+          decoding="async"
+          data-source="library-057"
+          data-subject="roast"
+          style="object-position: 25% 35%"
+        />
+      </figure>
+    </div>
+  </div>
+</section>

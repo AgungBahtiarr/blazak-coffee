@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": null,
+ "kind": "place",
+ "category": "coffee roastery",
+ "primary": "Pesan Biji Kopi",
+ "rounds": 3,
+ "start": "2026-11-23T06:37:02.174Z",
+ "by": "gate.mjs --start"
+}

@@ -1,0 +1,55 @@
+{
+ "palettes": [
+  "warm-paper-walnut"
+ ],
+ "types": [
+  "gabarito"
+ ],
+ "dealt": [
+  "gabarito",
+  "source-serif",
+  "work-sans"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-11-23T06:19:31.689Z",
+   "seed": "4afb34aa"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "cafe",
+   "draft": true,
+   "lead": "m61713028",
+   "ids": [
+    "m61713028",
+    "m189498721",
+    "m61713103",
+    "m201752739",
+    "m28989985",
+    "m187311853",
+    "m147143943",
+    "m62054123",
+    "m61713362",
+    "m61714648",
+    "m147143894",
+    "m147143898"
+   ],
+   "sections": [
+    "hero",
+    "bar",
+    "coffee",
+    "coffee",
+    "beans",
+    "beans",
+    "hands",
+    "hands",
+    "roastery",
+    "roastery"
+   ],
+   "seed": "1q4lu3",
+   "at": "2026-11-23T06:19:37.647Z"
+  }
+ ]
+}

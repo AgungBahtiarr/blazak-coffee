@@ -1,0 +1,37 @@
+---
+import { Image, getImage } from 'astro:assets';
+import heroDesktop from '../assets/img/photo-m147143943.webp';
+import heroMobile from '../assets/img/photo-m147143943-780x975.webp';
+import ArrowIcon from './ArrowIcon.astro';
+import { SITE } from '../data/roastery';
+
+const mobileHero = await getImage({ src: heroMobile, width: 780, format: 'webp' });
+---
+<section class="hero hero--place" data-enter aria-labelledby="hero-h">
+  <picture class="hero__bg" data-phone-fill>
+    <source media="(max-width: 639px)" srcset={`${mobileHero.src} 780w`} sizes="100vw" />
+    <Image
+      src={heroDesktop}
+      widths={[500, 960, 1280, 1920]}
+      sizes="100vw"
+      alt="Biji kopi hasil sangrai turun ke nampan pendingin mesin roaster"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      data-source="library-057"
+      data-subject="roast"
+      style="--ly-pos: 42% 55%"
+    />
+  </picture>
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">{SITE.tagline}</h1>
+        <p class="hero__lead">Robusta proses wine 250g dari sangrai mingguan, buka 08.00 atau pesan online.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#order">{SITE.ctaLabel}<ArrowIcon /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

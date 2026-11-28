@@ -1,0 +1,12 @@
+---
+import { SITE } from '../data/roastery';
+
+interface Props {
+  href?: string;
+}
+
+const { href = '/#top' } = Astro.props;
+---
+<a class="nav__logo" href={href}>
+  <span class="mark" data-mark="petal" aria-hidden="true"></span>{SITE.name}
+</a>

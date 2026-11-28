@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import espressoCupImg from '../assets/img/photo-m28989985-1200.webp';
+import ArrowIcon from './ArrowIcon.astro';
+import BrandMark from './BrandMark.astro';
+import { SITE, buildWhatsAppUrl } from '../data/roastery';
+---
+<footer class="footer closing ground-brand" id="order" style="--hm: 2" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Pesan biji kopi atau mampir</h2>
+          <p class="t-lead">Kirim ke seluruh Indonesia atau ambil langsung di Kalibaru.</p>
+        </div>
+        <a
+          class="btn btn--primary"
+          href={buildWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {SITE.ctaLabel}<ArrowIcon />
+        </a>
+      </div>
+      <div class="close__media">
+        <Image
+          src={espressoCupImg}
+          widths={[640, 1200]}
+          sizes="100vw"
+          alt="Cangkir putih menampung aliran espresso dari portafilter"
+          loading="lazy"
+          decoding="async"
+          data-source="library-057"
+          data-subject="bar"
+          style="object-position: 62% 62%"
+        />
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <BrandMark />
+          <address class="footer__address">{SITE.shortAddress}</address>
+        </div>
+        <div class="span-4 start-5 stack-4">
+          <h3>Navigasi</h3>
+          <ul class="footer__list">
+            <li><a href="/#visit">Kunjungan</a></li>
+            <li><a href="/#products">Produk</a></li>
+            <li><a href="/#beans">Biji sangrai</a></li>
+            <li><a href="/#story">Cerita</a></li>
+            <li><a href="/#filosofi">Filosofi</a></li>
+          </ul>
+        </div>
+        <div class="span-4 start-9 stack-4">
+          <h3>Pemesanan</h3>
+          <ul class="footer__list">
+            <li>
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp {SITE.whatsappDisplay}
+              </a>
+            </li>
+            <li data-assumed>Senin – Sabtu, 08.00 – 17.00</li>
+            <li data-assumed>Minggu, 09.00 – 15.00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 {SITE.name}</span>
+        <a class="credits" href="/credits">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Aksi cepat">
+  <a
+    class="btn btn--primary"
+    href={buildWhatsAppUrl()}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {SITE.ctaLabel}
+  </a>
+</nav>

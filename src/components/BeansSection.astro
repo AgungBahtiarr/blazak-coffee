@@ -6,7 +6,7 @@ import { BREW_MENU, ROAST_BEANS } from '../data/roastery';
 ---
 <section class="section" id="beans" style="--hm: 2" aria-labelledby="beans-h">
   <div class="wrap">
-    <div class="section-head--split">
+    <div class="section-head--split" data-reveal>
       <div>
         <h2 id="beans-h">Biji sangrai pilihan</h2>
         <p>Sangrai segar tiap minggu, bisa beli di tempat atau kirim online.</p>
@@ -14,7 +14,7 @@ import { BREW_MENU, ROAST_BEANS } from '../data/roastery';
       <a class="link" href="#order">Tanya stok &amp; grosir</a>
     </div>
     <div class="grid grid--top">
-      <div class="span-3">
+      <div class="span-3" data-reveal style="--d: 60ms">
         <p class="t-label">Varian Lain &amp; Grosir</p>
         <ul class="rows">
           {ROAST_BEANS.map((item) => (
@@ -28,7 +28,7 @@ import { BREW_MENU, ROAST_BEANS } from '../data/roastery';
           ))}
         </ul>
       </div>
-      <div class="span-3 start-4">
+      <div class="span-3 start-4" data-reveal style="--d: 120ms">
         <p class="t-label">Seduh di Tempat</p>
         <ul class="rows">
           {BREW_MENU.map((item) => (
@@ -43,7 +43,7 @@ import { BREW_MENU, ROAST_BEANS } from '../data/roastery';
         </ul>
       </div>
       <div class="span-6 start-7 pair-grid">
-        <a class="frame" href="#story">
+        <a class="frame" href="#story" data-photo-reveal>
           <Image
             class="frame__img"
             src={trierImg}
@@ -57,7 +57,7 @@ import { BREW_MENU, ROAST_BEANS } from '../data/roastery';
             style="object-position: 50% 50%"
           />
         </a>
-        <a class="frame" href="#story">
+        <a class="frame" href="#story" data-photo-reveal>
           <Image
             class="frame__img"
             src={pourOverImg}

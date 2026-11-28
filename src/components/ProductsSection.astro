@@ -4,7 +4,7 @@ import { PRODUCTS, buildWhatsAppUrl } from '../data/roastery';
 ---
 <section class="section ground-surface" id="products" aria-labelledby="products-h">
   <div class="wrap">
-    <div class="section-head--split">
+    <div class="section-head--split" data-reveal>
       <div>
         <h2 id="products-h">Produk kopi Blazak</h2>
         <p>Tersedia dalam biji utuh atau giling sesuai alat seduh Anda.</p>
@@ -12,8 +12,13 @@ import { PRODUCTS, buildWhatsAppUrl } from '../data/roastery';
       <a class="link" href="#beans">Lihat menu seduh</a>
     </div>
     <div class="grid">
-      {PRODUCTS.map((product) => (
-        <article class="card card--row product-card span-4">
+      {PRODUCTS.map((product, idx) => (
+        <article
+          class="card card--row product-card span-4"
+          data-reveal
+          data-photo-reveal
+          style={`--d: ${idx * 90}ms`}
+        >
           <div class="panel panel--top panel--wide">
             <Image
               src={product.image}

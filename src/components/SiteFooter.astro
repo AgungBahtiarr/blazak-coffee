@@ -8,7 +8,7 @@ import { SITE, buildWhatsAppUrl } from '../data/roastery';
 <footer class="footer closing ground-brand" id="order" style="--hm: 2" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
-      <div class="section-head--split">
+      <div class="section-head--split" data-reveal>
         <div>
           <h2 id="close-h">Pesan biji kopi atau mampir</h2>
           <p class="t-lead">Kirim ke seluruh Indonesia atau ambil langsung di Kalibaru.</p>
@@ -22,7 +22,7 @@ import { SITE, buildWhatsAppUrl } from '../data/roastery';
           {SITE.ctaLabel}<ArrowIcon />
         </a>
       </div>
-      <div class="close__media">
+      <div class="close__media" data-photo-reveal>
         <Image
           src={espressoCupImg}
           widths={[640, 1200]}

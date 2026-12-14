@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import heroDesktop from '../assets/img/photo-m147143943.webp';
 import heroMobile from '../assets/img/photo-m147143943-780x975.webp';
 import ArrowIcon from './ArrowIcon.astro';
-import { SITE } from '../data/roastery';
+import { SITE, buildWhatsAppUrl } from '../data/roastery';
 
 const mobileHero = await getImage({ src: heroMobile, width: 780, format: 'webp' });
 ---
@@ -29,7 +29,12 @@ const mobileHero = await getImage({ src: heroMobile, width: 780, format: 'webp' 
         <h1 id="hero-h">{SITE.tagline}</h1>
         <p class="hero__lead">Robusta proses wine 250g dari sangrai mingguan, buka 08.00 atau pesan online.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#order">{SITE.ctaLabel}<ArrowIcon /></a>
+          <a
+            class="btn btn--primary"
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >{SITE.ctaLabel}<ArrowIcon /></a>
         </div>
       </div>
     </div>

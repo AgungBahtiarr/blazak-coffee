@@ -5,10 +5,10 @@ import { OPENING_HOURS, SITE } from '../data/roastery';
 ---
 <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
   <div class="wrap">
-    <h2 id="visit-h" data-reveal>Kunjungi roastery</h2>
-    <p class="type-moment" data-reveal style="--d: 60ms">{SITE.shortAddress}</p>
+    <h2 id="visit-h">Kunjungi roastery</h2>
+    <p class="type-moment">{SITE.shortAddress}</p>
     <div class="grid grid--top">
-      <div class="span-6 stack-4" data-reveal style="--d: 120ms">
+      <div class="span-6 stack-4">
         <p class="t-label">Alamat</p>
         <address style="font-style: normal; font-size: 20px; line-height: 1.5;">{SITE.address}</address>
         <p class="t-body muted">Beli biji sangrai langsung di tempat atau cicip seduhan harian kami.</p>
@@ -22,7 +22,7 @@ import { OPENING_HOURS, SITE } from '../data/roastery';
           ))}
         </dl>
       </div>
-      <figure class="pl-photo span-6 start-7" style="--pl-r: 1.33" data-photo-reveal>
+      <figure class="pl-photo span-6 start-7" style="--pl-r: 1.33">
         <Image
           src={sortingImg}
           widths={[500, 960, 1280]}

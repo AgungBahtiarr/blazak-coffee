@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import ArrowIcon from './ArrowIcon.astro';
 import BrandMark from './BrandMark.astro';
-import { NAV_CARDS, SITE } from '../data/roastery';
+import { NAV_CARDS, SITE, buildWhatsAppUrl } from '../data/roastery';
 ---
 <header class="nav">
   <div class="wrap nav__bar">
@@ -11,7 +11,7 @@ import { NAV_CARDS, SITE } from '../data/roastery';
     <nav class="nav__links" aria-label="Navigasi utama">
       <div class="nav__item">
         <a class="nav__link" href="/#beans">
-          Kopi
+          Biji sangrai
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -39,13 +39,18 @@ import { NAV_CARDS, SITE } from '../data/roastery';
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="/#visit">Kunjungan</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#visit">Kunjungi</a></div>
       <div class="nav__item"><a class="nav__link" href="/#products">Produk</a></div>
       <div class="nav__item"><a class="nav__link" href="/#story">Cerita</a></div>
       <div class="nav__item"><a class="nav__link" href="/#filosofi">Filosofi</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="/#order">{SITE.ctaLabel}<ArrowIcon /></a>
+      <a
+        class="btn btn--primary"
+        href={buildWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+      >{SITE.ctaLabel}<ArrowIcon /></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

@@ -8,11 +8,77 @@ import BeansSection from '../components/BeansSection.astro';
 import StorySection from '../components/StorySection.astro';
 import PhilosophySection from '../components/PhilosophySection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { PRODUCTS, SITE } from '../data/roastery';
+
+const siteUrl = (Astro.site ?? new URL('https://blazak.netlify.app')).toString();
+const pageTitle = 'Blazak Coffee — Roastery Kopi Robusta Wine Kalibaru, Banyuwangi';
+const pageDescription =
+  'Roastery kopi di Kalibaru, Banyuwangi spesialis kopi robusta proses wine, natural, dan honey sangrai mingguan. Kunjungi meja cicip kami atau pesan via WhatsApp.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: SITE.name,
+      url: siteUrl,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@type': 'CafeOrCoffeeShop',
+      '@id': `${siteUrl}#roastery`,
+      name: SITE.name,
+      description: pageDescription,
+      url: siteUrl,
+      image: new URL('/share.jpg', siteUrl).toString(),
+      telephone: SITE.whatsappDisplay,
+      priceRange: 'Rp 18.000 - Rp 295.000',
+      servesCuisine: 'Coffee',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Kalibaru',
+        addressRegion: 'Banyuwangi, Jawa Timur',
+        addressCountry: 'ID',
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '08:00',
+          closes: '17:00',
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Sunday'],
+          opens: '09:00',
+          closes: '15:00',
+        },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Produk Biji Kopi Blazak Coffee',
+        itemListElement: PRODUCTS.map((product) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Product',
+            name: product.name,
+            description: product.description,
+          },
+          priceCurrency: 'IDR',
+          price: Number(product.price.replace(/[^\d]/g, '')),
+          availability: 'https://schema.org/InStock',
+        })),
+      },
+    },
+  ],
+};
 ---
 <BaseLayout
-  title="Blazak Coffee: roastery kopi robusta wine di Kalibaru"
-  description="Roastery kopi di Kalibaru, Banyuwangi dengan produk unggulan kopi robusta proses wine, bisa dikunjungi langsung atau dipesan secara online."
+  title={pageTitle}
+  description={pageDescription}
   ogDescription="Kopi robusta proses wine dan biji sangrai segar dari Kalibaru, Banyuwangi."
+  jsonLd={jsonLd}
 >
   <SiteHeader />
   <main id="top">

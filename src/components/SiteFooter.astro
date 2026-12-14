@@ -5,10 +5,10 @@ import ArrowIcon from './ArrowIcon.astro';
 import BrandMark from './BrandMark.astro';
 import { SITE, buildWhatsAppUrl } from '../data/roastery';
 ---
-<footer class="footer closing ground-brand" id="order" style="--hm: 2" aria-labelledby="close-h">
+<footer class="footer closing ground-brand" id="order" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
-      <div class="section-head--split" data-reveal>
+      <div class="section-head--split">
         <div>
           <h2 id="close-h">Pesan biji kopi atau mampir</h2>
           <p class="t-lead">Kirim ke seluruh Indonesia atau ambil langsung di Kalibaru.</p>
@@ -22,7 +22,7 @@ import { SITE, buildWhatsAppUrl } from '../data/roastery';
           {SITE.ctaLabel}<ArrowIcon />
         </a>
       </div>
-      <div class="close__media" data-photo-reveal>
+      <div class="close__media">
         <Image
           src={espressoCupImg}
           widths={[640, 1200]}
@@ -45,7 +45,7 @@ import { SITE, buildWhatsAppUrl } from '../data/roastery';
         <div class="span-4 start-5 stack-4">
           <h3>Navigasi</h3>
           <ul class="footer__list">
-            <li><a href="/#visit">Kunjungan</a></li>
+            <li><a href="/#visit">Kunjungi</a></li>
             <li><a href="/#products">Produk</a></li>
             <li><a href="/#beans">Biji sangrai</a></li>
             <li><a href="/#story">Cerita</a></li>

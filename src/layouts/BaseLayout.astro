@@ -6,6 +6,9 @@ interface Props {
   description: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogImageAlt?: string;
+  robots?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -13,26 +16,40 @@ const {
   description,
   ogTitle = title,
   ogDescription = description,
+  ogImageAlt = 'Blazak Coffee — Roastery kopi robusta wine di Kalibaru, Banyuwangi',
+  robots = 'index, follow',
+  jsonLd,
 } = Astro.props;
 
-const siteBase = Astro.site ?? 'https://blazakcoffee.example';
+const siteBase = Astro.site ?? 'https://blazak.netlify.app';
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const ogImageURL = new URL('/share.jpg', siteBase);
 ---
 <!doctype html>
-<html lang="id" data-type="place" data-radius="soft" data-buttons="arrow" data-motion>
+<html lang="id" data-type="place" data-radius="square" data-buttons="arrow" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <meta name="robots" content={robots}>
   <link rel="canonical" href={canonicalURL}>
+  <link rel="sitemap" href="/sitemap.xml">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blazak Coffee">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content={canonicalURL}>
   <meta property="og:title" content={ogTitle}>
   <meta property="og:description" content={ogDescription}>
   <meta property="og:image" content={ogImageURL}>
+  <meta property="og:image:alt" content={ogImageAlt}>
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={ogTitle}>
+  <meta name="twitter:description" content={ogDescription}>
+  <meta name="twitter:image" content={ogImageURL}>
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <meta name="theme-color" content="#f7f3ec">
   <meta name="site-kind" content="other">
   <meta name="page-type" content="place">
@@ -48,20 +65,17 @@ const ogImageURL = new URL('/share.jpg', siteBase);
   <link rel="stylesheet" href="/assets/icons/icon.css">
   <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-  <script is:inline>document.documentElement.classList.add('anim-js');setTimeout(()=>document.documentElement.classList.add('anim-safe'),1800)</script>
   <link rel="modulepreload" href="/assets/moments/moments.js">
   <link rel="modulepreload" href="/assets/moments/lib.js">
   <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <slot />
   <script is:inline type="module" src="/assets/system.js"></script>
   <script is:inline type="module" src="/assets/motion/motion.js"></script>
   <script is:inline type="module" src="/assets/layout/layout.js"></script>
   <script is:inline>
     (() => {
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const navLinks = Array.from(document.querySelectorAll('header.nav .nav__link[href*="#"]'));
       const sections = Array.from(document.querySelectorAll('main > section[id]'));
       if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
@@ -88,54 +102,6 @@ const ogImageURL = new URL('/share.jpg', siteBase);
         );
 
         for (const section of sections) observer.observe(section);
-      }
-
-      const revealEls = Array.from(document.querySelectorAll('[data-reveal], [data-photo-reveal]'));
-      if (revealEls.length) {
-        if (reduced || !('IntersectionObserver' in window)) {
-          for (const el of revealEls) el.classList.add('is-in');
-        } else {
-          const revealObserver = new IntersectionObserver(
-            (entries, obs) => {
-              for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                entry.target.classList.add('is-in');
-                obs.unobserve(entry.target);
-              }
-            },
-            { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
-          );
-          for (const el of revealEls) revealObserver.observe(el);
-        }
-      }
-
-      if (!reduced) {
-        const progressEl = document.querySelector('.scroll-progress');
-        const heroEl = document.querySelector('.hero--place');
-        let rafId = 0;
-
-        const onScroll = () => {
-          if (rafId) return;
-          rafId = window.requestAnimationFrame(() => {
-            rafId = 0;
-            const doc = document.documentElement;
-            const max = doc.scrollHeight - window.innerHeight;
-            if (progressEl && max > 0) {
-              const p = Math.min(1, Math.max(0, window.scrollY / max));
-              progressEl.style.setProperty('--scroll-p', p.toFixed(4));
-            }
-            if (heroEl) {
-              const h = heroEl.offsetHeight || 1;
-              if (window.scrollY <= h) {
-                const py = Math.min(28, (window.scrollY / h) * 28);
-                heroEl.style.setProperty('--hero-py', `${py.toFixed(2)}px`);
-              }
-            }
-          });
-        };
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
       }
     })();
   </script>

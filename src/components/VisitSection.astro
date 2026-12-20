@@ -1,38 +1,57 @@
 ---
 import { Image } from 'astro:assets';
 import sortingImg from '../assets/img/photo-m62054123.webp';
-import { OPENING_HOURS, SITE } from '../data/roastery';
+import ArrowIcon from './ArrowIcon.astro';
+import { OPENING_HOURS, SITE, buildWhatsAppUrl } from '../data/roastery';
 ---
-<section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+<section class="section section--flow ground-surface" id="visit" aria-labelledby="visit-h">
   <div class="wrap">
-    <h2 id="visit-h">Kunjungi roastery</h2>
+    <h2 id="visit-h">Kunjungi meja cicip kami</h2>
     <p class="type-moment">{SITE.shortAddress}</p>
-    <div class="grid grid--top">
-      <div class="span-6 stack-4">
-        <p class="t-label">Alamat</p>
-        <address style="font-style: normal; font-size: 20px; line-height: 1.5;">{SITE.address}</address>
-        <p class="t-body muted">Beli biji sangrai langsung di tempat atau cicip seduhan harian kami.</p>
-        <p class="t-label">Jam buka</p>
-        <dl class="hours" data-assumed>
-          {OPENING_HOURS.map((row) => (
-            <>
-              <dt>{row.days}</dt>
-              <dd>{row.time}</dd>
-            </>
-          ))}
-        </dl>
+
+    <div class="visit-grid">
+      <div class="visit-card">
+        <div style="display: grid; gap: 6px;">
+          <p class="t-label" style="color: var(--sienna);">Alamat roastery</p>
+          <address>{SITE.address}</address>
+          <p class="t-body muted">Beli biji sangrai langsung di tempat atau cicip seduhan harian sebelum memilih varian kemasan.</p>
+        </div>
+
+        <div style="display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--kraft-line);">
+          <p class="t-label" style="color: var(--sienna);">Jam buka</p>
+          <dl class="hours" data-assumed>
+            {OPENING_HOURS.map((row) => (
+              <>
+                <dt>{row.days}</dt>
+                <dd>{row.time}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+
+        <div>
+          <a
+            class="btn btn--secondary"
+            href={buildWhatsAppUrl('Halo Blazak Coffee, saya ingin berkunjung dan cicip sangrai di Kalibaru.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buat janji cicip<ArrowIcon />
+          </a>
+        </div>
       </div>
-      <figure class="pl-photo span-6 start-7" style="--pl-r: 1.33">
+
+      <figure class="visit-media">
         <Image
           src={sortingImg}
-          widths={[500, 960, 1280]}
-          sizes="(max-width: 1023px) 100vw, 50vw"
-          alt="Tangan menyortir biji kopi hijau di dalam keranjang lebar"
+          widths={[560, 960, 1280]}
+          sizes="(max-width: 1023px) 100vw, 48vw"
+          alt="Tangan menyortir biji kopi hijau di dalam keranjang kayu sebelum masuk mesin sangrai"
           loading="lazy"
           decoding="async"
           data-source="library-057"
           data-subject="roast"
-          style="object-position: 25% 35%"
+          style="object-position: 35% 40%"
         />
       </figure>
     </div>

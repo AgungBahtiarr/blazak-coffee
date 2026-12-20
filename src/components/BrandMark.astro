@@ -3,10 +3,26 @@ import { SITE } from '../data/roastery';
 
 interface Props {
   href?: string;
+  tone?: 'accent' | 'light';
 }
 
-const { href = '/#top' } = Astro.props;
+const { href = '/#top', tone = 'accent' } = Astro.props;
 ---
 <a class="nav__logo" href={href}>
-  <span class="mark" data-mark="petal" aria-hidden="true"></span>{SITE.name}
+  <svg
+    class:list={['brand-petal', tone === 'light' ? 'brand-petal--light' : 'brand-petal--accent']}
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    aria-hidden="true"
+  >
+    <g fill="currentColor">
+      <circle cx="12" cy="6.6" r="5" />
+      <circle cx="17.4" cy="12" r="5" />
+      <circle cx="12" cy="17.4" r="5" />
+      <circle cx="6.6" cy="12" r="5" />
+      <circle cx="12" cy="12" r="4" />
+    </g>
+  </svg>
+  <span>{SITE.name}</span>
 </a>

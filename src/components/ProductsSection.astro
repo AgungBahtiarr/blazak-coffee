@@ -1,48 +1,301 @@
 ---
-import { Image } from 'astro:assets';
-import { PRODUCTS, buildWhatsAppUrl } from '../data/roastery';
+import { Image, getImage } from 'astro:assets';
+import ArrowIcon from './ArrowIcon.astro';
+import {
+  COFFEE_VARIANTS,
+  GRIND_OPTIONS,
+  PACK_SIZES,
+  SIZE_YIELD,
+  SITE,
+  buildWhatsAppUrl,
+  type PackSizeKey,
+} from '../data/roastery';
+
+// Pre-render WebP URLs untuk seluruh 6 varian × 3 ukuran (18 gambar konsisten)
+const variantClientData = await Promise.all(
+  COFFEE_VARIANTS.map(async (v) => {
+    const sizes: Record<string, { size: PackSizeKey; label: string; price: string; cups: string; imgSrc: string; imgAlt: string }> = {};
+    for (const sKey of PACK_SIZES) {
+      const opt = await getImage({ src: v.sizes[sKey].image, width: 1152, format: 'webp' });
+      sizes[sKey] = {
+        size: sKey,
+        label: v.sizes[sKey].label,
+        price: v.sizes[sKey].price,
+        cups: v.sizes[sKey].cups,
+        imgSrc: opt.src,
+        imgAlt: v.sizes[sKey].imgAlt,
+      };
+    }
+    return {
+      id: v.id,
+      name: v.name,
+      originTag: v.originTag,
+      tastingNotes: v.tastingNotes,
+      brewMethods: v.brewMethods,
+      roastProfile: v.roastProfile,
+      composition: v.composition,
+      description: v.description,
+      sizes,
+    };
+  }),
+);
+
+// Default menampilkan Arabica 200g agar berbeda dari Hero (Robusta Natural 250g)
+const initialVariant = COFFEE_VARIANTS[0];
+const initialSize: PackSizeKey = '200g';
+const initialPack = initialVariant.sizes[initialSize];
 ---
-<section class="section ground-surface" id="products" aria-labelledby="products-h">
+<section class="section section--flow" id="products" aria-labelledby="products-h">
   <div class="wrap">
     <div class="section-head--split">
       <div>
-        <h2 id="products-h">Produk kopi Blazak</h2>
-        <p>Tersedia dalam biji utuh atau giling sesuai alat seduh Anda.</p>
+        <h2 id="products-h">Koleksi varian &amp; ukuran</h2>
+        <p>Enam pilihan kopi dengan desain kemasan konsisten dalam ukuran 100g, 200g, dan 1kg.</p>
       </div>
-      <a class="link" href="#beans">Lihat menu seduh</a>
+      <a class="link" href="#beans">Lihat varian &amp; seduh</a>
     </div>
-    <div class="grid">
-      {PRODUCTS.map((product) => (
-        <article class="card card--row product-card span-4">
-          <div class="panel panel--top panel--wide">
-            <Image
-              src={product.image}
-              widths={[480, 800]}
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-              alt={product.imgAlt}
-              loading="lazy"
-              decoding="async"
-            />
+
+    <div class="showcase-grid" data-product-switcher>
+      <div class="showcase-visual">
+        <div class="showcase-frame">
+          <Image
+            id="active-product-img"
+            src={initialPack.image}
+            widths={[560, 960, 1152]}
+            sizes="(max-width: 1023px) 100vw, 48vw"
+            alt={initialPack.imgAlt}
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="packaging"
+          />
+        </div>
+
+        <div class="variant-grid" role="group" aria-label="Pilih varian kopi">
+          {COFFEE_VARIANTS.map((variant, idx) => (
+            <button
+              type="button"
+              class="swatch-btn"
+              data-variant-id={variant.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="swatch-dot swatch-dot--sienna" aria-hidden="true"></span>
+              <span class="swatch-text">
+                <span>{variant.name}</span>
+                <small data-assumed>{variant.sizes[initialSize].price}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="showcase-detail">
+        <article
+          id="active-label-card"
+          class="pack-label"
+          aria-live="polite"
+        >
+          <div class="pack-label__top">
+            <span class="pack-label__brand">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <g fill="var(--sienna)">
+                  <circle cx="12" cy="6.6" r="5" />
+                  <circle cx="17.4" cy="12" r="5" />
+                  <circle cx="12" cy="17.4" r="5" />
+                  <circle cx="6.6" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="4" />
+                </g>
+              </svg>
+              {SITE.name}
+            </span>
           </div>
-          <h3>{product.name}</h3>
-          <p>{product.description}</p>
-          <div class="product-card__meta">
-            <span class="t-small muted">{product.weight}</span>
-            <span class="product-card__price" data-assumed>{product.price}</span>
+
+          <div class="pack-label__band">
+            <h3 class="pack-label__name" id="active-product-name">{initialVariant.name}</h3>
+            <p class="pack-label__origin" id="active-product-origin">{initialVariant.originTag}</p>
+            <div class="pack-label__meta">
+              <span id="active-product-weight">{initialPack.label}</span>
+              <span aria-hidden="true">·</span>
+              <span id="active-product-price" data-assumed>{initialPack.price}</span>
+            </div>
           </div>
-          <a
-            class="card__link"
-            href={buildWhatsAppUrl(`Halo Blazak Coffee, saya ingin memesan ${product.name} (${product.price}).`)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pesan varian ini
-            <svg viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M2.5 6h7M6 2.5 9.5 6 6 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
+
+          <div class="pack-label__specs">
+            <div class="grind-picker">
+              <span class="grind-picker__label">Ukuran kemasan</span>
+              <div class="grind-options grind-options--sizes" role="group" aria-label="Pilih ukuran kemasan">
+                {PACK_SIZES.map((sz) => (
+                  <button
+                    type="button"
+                    class="grind-btn size-btn"
+                    data-size-key={sz}
+                    aria-pressed={sz === initialSize ? 'true' : 'false'}
+                  >
+                    <span class="size-btn__label">{sz}</span>
+                    <small class="size-btn__sub">{SIZE_YIELD[sz]}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <dl style="margin: 0; display: grid; gap: 12px;">
+              <div class="spec-row">
+                <dt>Estimasi seduh</dt>
+                <dd id="active-product-cups">{initialPack.cups}</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Profil rasa</dt>
+                <dd id="active-product-notes">{initialVariant.tastingNotes}</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Rekomendasi seduh</dt>
+                <dd id="active-product-brew">{initialVariant.brewMethods}</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Sangrai &amp; komposisi</dt>
+                <dd id="active-product-roast">{initialVariant.composition} · {initialVariant.roastProfile}</dd>
+              </div>
+            </dl>
+
+            <div class="grind-picker">
+              <span class="grind-picker__label">Ukuran gilingan</span>
+              <div class="grind-options" role="group" aria-label="Pilih ukuran gilingan">
+                {GRIND_OPTIONS.map((grind, idx) => (
+                  <button
+                    type="button"
+                    class="grind-btn"
+                    data-grind={grind}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    {grind}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <a
+              id="active-product-cta"
+              class="btn btn--primary showcase-cta"
+              href={buildWhatsAppUrl(
+                `Halo Blazak Coffee, saya ingin memesan ${initialVariant.name} ${initialPack.label} (${GRIND_OPTIONS[0]}, ${initialPack.price}).`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="active-product-cta-label">Pesan {initialVariant.name} {initialPack.label} via WhatsApp</span><ArrowIcon />
+            </a>
+          </div>
         </article>
-      ))}
+      </div>
     </div>
   </div>
 </section>
+
+<script
+  is:inline
+  define:vars={{
+    variantClientData,
+    whatsappNumber: SITE.whatsappNumber,
+    defaultSize: initialSize,
+    defaultGrind: GRIND_OPTIONS[0],
+  }}
+>
+  (() => {
+    const root = document.querySelector('[data-product-switcher]');
+    if (!root) return;
+
+    const imgEl = document.getElementById('active-product-img');
+    const nameEl = document.getElementById('active-product-name');
+    const originEl = document.getElementById('active-product-origin');
+    const weightEl = document.getElementById('active-product-weight');
+    const priceEl = document.getElementById('active-product-price');
+    const cupsEl = document.getElementById('active-product-cups');
+    const notesEl = document.getElementById('active-product-notes');
+    const brewEl = document.getElementById('active-product-brew');
+    const roastEl = document.getElementById('active-product-roast');
+    const ctaEl = document.getElementById('active-product-cta');
+    const ctaLabelEl = document.getElementById('active-product-cta-label');
+
+    const variantBtns = Array.from(root.querySelectorAll('[data-variant-id]'));
+    const sizeBtns = Array.from(root.querySelectorAll('[data-size-key]'));
+    const grindBtns = Array.from(root.querySelectorAll('[data-grind]'));
+
+    let selectedVariant = variantClientData[0];
+    let selectedSize = defaultSize;
+    let selectedGrind = defaultGrind;
+
+    const updateVariantCardPrices = () => {
+      variantBtns.forEach((btn) => {
+        const v = variantClientData.find((item) => item.id === btn.dataset.variantId);
+        const smallEl = btn.querySelector('small');
+        if (v && smallEl && v.sizes[selectedSize]) {
+          smallEl.textContent = v.sizes[selectedSize].price;
+        }
+      });
+    };
+
+    const updateCta = () => {
+      if (!ctaEl || !selectedVariant) return;
+      const pack = selectedVariant.sizes[selectedSize];
+      const msg = `Halo Blazak Coffee, saya ingin memesan ${selectedVariant.name} ${pack.label} (${selectedGrind}, ${pack.price}).`;
+      ctaEl.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      if (ctaLabelEl) {
+        ctaLabelEl.textContent = `Pesan ${selectedVariant.name} ${pack.label} via WhatsApp`;
+      }
+    };
+
+    const render = () => {
+      const pack = selectedVariant.sizes[selectedSize];
+      if (!pack) return;
+      if (imgEl) {
+        imgEl.removeAttribute('srcset');
+        imgEl.removeAttribute('sizes');
+        imgEl.src = pack.imgSrc;
+        imgEl.alt = pack.imgAlt;
+      }
+      if (nameEl) nameEl.textContent = selectedVariant.name;
+      if (originEl) originEl.textContent = selectedVariant.originTag;
+      if (weightEl) weightEl.textContent = pack.label;
+      if (priceEl) priceEl.textContent = pack.price;
+      if (cupsEl) cupsEl.textContent = pack.cups;
+      if (notesEl) notesEl.textContent = selectedVariant.tastingNotes;
+      if (brewEl) brewEl.textContent = selectedVariant.brewMethods;
+      if (roastEl) roastEl.textContent = `${selectedVariant.composition} · ${selectedVariant.roastProfile}`;
+      variantBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.variantId === selectedVariant.id ? 'true' : 'false');
+      });
+      sizeBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.sizeKey === selectedSize ? 'true' : 'false');
+      });
+      updateVariantCardPrices();
+      updateCta();
+    };
+
+    variantBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const match = variantClientData.find((v) => v.id === btn.dataset.variantId);
+        if (match) {
+          selectedVariant = match;
+          render();
+        }
+      });
+    });
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSize = btn.dataset.sizeKey || defaultSize;
+        render();
+      });
+    });
+
+    grindBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedGrind = btn.dataset.grind || defaultGrind;
+        grindBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        updateCta();
+      });
+    });
+  })();
+</script>

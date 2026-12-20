@@ -1,40 +1,97 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import heroDesktop from '../assets/img/photo-m147143943.webp';
-import heroMobile from '../assets/img/photo-m147143943-780x975.webp';
+import { Image } from 'astro:assets';
 import ArrowIcon from './ArrowIcon.astro';
-import { SITE, buildWhatsAppUrl } from '../data/roastery';
+import { COFFEE_VARIANTS, HERO_PRODUCT, PACK_SIZES, SITE } from '../data/roastery';
 
-const mobileHero = await getImage({ src: heroMobile, width: 780, format: 'webp' });
+const allVariantPrices = COFFEE_VARIANTS.flatMap((variant) =>
+  PACK_SIZES.map((size) => ({
+    label: variant.sizes[size].price,
+    amount: Number(variant.sizes[size].price.replace(/[^\d]/g, '')),
+  })),
+);
+const lowestVariantPrice = allVariantPrices.reduce((min, cur) =>
+  cur.amount < min.amount ? cur : min,
+).label;
 ---
-<section class="hero hero--place" data-enter aria-labelledby="hero-h">
-  <picture class="hero__bg" data-phone-fill>
-    <source media="(max-width: 639px)" srcset={`${mobileHero.src} 780w`} sizes="100vw" />
-    <Image
-      src={heroDesktop}
-      widths={[500, 960, 1280, 1920]}
-      sizes="100vw"
-      alt="Biji kopi hasil sangrai turun ke nampan pendingin mesin roaster"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-      data-source="library-057"
-      data-subject="roast"
-      style="--ly-pos: 42% 55%"
-    />
-  </picture>
-  <div class="wrap">
-    <div class="hero-text">
-      <div class="hero__text">
+<section class="hero hero--blazak" data-enter aria-labelledby="hero-h">
+  <div class="wrap hero-split">
+    <div class="hero-copy-col">
+      <div class="hero-eyebrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="var(--sienna)">
+            <circle cx="12" cy="6.6" r="5" />
+            <circle cx="17.4" cy="12" r="5" />
+            <circle cx="12" cy="17.4" r="5" />
+            <circle cx="6.6" cy="12" r="5" />
+            <circle cx="12" cy="12" r="4" />
+          </g>
+        </svg>
+        <span>{SITE.shortAddress}</span>
+      </div>
+
+      <div class="hero-copy-main">
         <h1 id="hero-h">{SITE.tagline}</h1>
-        <p class="hero__lead">Robusta proses wine 250g dari sangrai mingguan, buka 08.00 atau pesan online.</p>
+        <p class="hero__lead">
+          Tersedia varian Robusta, Arabica, Liberica, Luwak Liar, Lanang, dan Wine dalam kemasan botani 100g, 200g, dan 1kg.
+        </p>
         <div class="btn-row">
-          <a
-            class="btn btn--primary"
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-          >{SITE.ctaLabel}<ArrowIcon /></a>
+          <a class="btn btn--primary" href="#products">Lihat koleksi kopi<ArrowIcon /></a>
+          <a class="btn btn--secondary" href="#visit">Kunjungi roastery<ArrowIcon /></a>
+        </div>
+      </div>
+
+      <dl class="hero-ledger" aria-label="Ringkasan produk">
+        <div>
+          <dt>Mulai dari</dt>
+          <dd data-assumed>{lowestVariantPrice}</dd>
+        </div>
+        <div>
+          <dt>Pilihan</dt>
+          <dd>{COFFEE_VARIANTS.length} varian</dd>
+        </div>
+        <div>
+          <dt>Ukuran kemasan</dt>
+          <dd>{PACK_SIZES.join(' · ')}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero-showcase">
+      <div class="hero-plate">
+        <div class="hero-plate__media">
+          <Image
+            src={HERO_PRODUCT.image}
+            widths={[640, 960, 1152]}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 92vw, 54vw"
+            alt={HERO_PRODUCT.imgAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            data-source="client"
+            data-subject="packaging"
+          />
+        </div>
+
+        <div class="hero-label-bar">
+          <div class="hero-label-bar__brand">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <g fill="var(--sienna)">
+                <circle cx="12" cy="6.6" r="5" />
+                <circle cx="17.4" cy="12" r="5" />
+                <circle cx="12" cy="17.4" r="5" />
+                <circle cx="6.6" cy="12" r="5" />
+                <circle cx="12" cy="12" r="4" />
+              </g>
+            </svg>
+            <span>{SITE.name}</span>
+          </div>
+          <div class="hero-label-bar__info">
+            <div class="hero-label-bar__title">
+              <strong>{HERO_PRODUCT.name}</strong>
+              <span data-assumed>{HERO_PRODUCT.weight} · {HERO_PRODUCT.price}</span>
+            </div>
+            <p>{HERO_PRODUCT.tastingNotes}</p>
+          </div>
         </div>
       </div>
     </div>

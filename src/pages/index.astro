@@ -2,18 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import HeroSection from '../components/HeroSection.astro';
-import VisitSection from '../components/VisitSection.astro';
 import ProductsSection from '../components/ProductsSection.astro';
 import BeansSection from '../components/BeansSection.astro';
 import StorySection from '../components/StorySection.astro';
+import VisitSection from '../components/VisitSection.astro';
 import PhilosophySection from '../components/PhilosophySection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { PRODUCTS, SITE } from '../data/roastery';
 
 const siteUrl = (Astro.site ?? new URL('https://blazak.netlify.app')).toString();
-const pageTitle = 'Blazak Coffee — Roastery Kopi Robusta Wine Kalibaru, Banyuwangi';
+const pageTitle = 'Blazak Coffee — Kopi Kalibaru, Banyuwangi';
 const pageDescription =
-  'Roastery kopi di Kalibaru, Banyuwangi spesialis kopi robusta proses wine, natural, dan honey sangrai mingguan. Kunjungi meja cicip kami atau pesan via WhatsApp.';
+  'Enam varian kopi asal Kalibaru, Banyuwangi — Robusta, Arabica, Liberica, Luwak Liar, Lanang, dan Wine — disangrai mingguan dalam kemasan 100g, 200g, dan 1kg. Kunjungi meja cicip atau pesan lewat WhatsApp.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -33,7 +33,7 @@ const jsonLd = {
       url: siteUrl,
       image: new URL('/share.jpg', siteUrl).toString(),
       telephone: SITE.whatsappDisplay,
-      priceRange: 'Rp 18.000 - Rp 295.000',
+      priceRange: 'Rp 18.000 - Rp 1.250.000',
       servesCuisine: 'Coffee',
       address: {
         '@type': 'PostalAddress',
@@ -62,7 +62,7 @@ const jsonLd = {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Product',
-            name: product.name,
+            name: `${product.name} ${product.weight}`,
             description: product.description,
           },
           priceCurrency: 'IDR',
@@ -77,16 +77,16 @@ const jsonLd = {
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  ogDescription="Kopi robusta proses wine dan biji sangrai segar dari Kalibaru, Banyuwangi."
+  ogDescription="Kopi Robusta, Arabica, Liberica, Luwak Liar, Lanang, dan Wine dari Kalibaru, Banyuwangi, dalam kemasan botani 100g, 200g, dan 1kg."
   jsonLd={jsonLd}
 >
   <SiteHeader />
   <main id="top">
     <HeroSection />
-    <VisitSection />
     <ProductsSection />
     <BeansSection />
     <StorySection />
+    <VisitSection />
     <PhilosophySection />
   </main>
   <SiteFooter />

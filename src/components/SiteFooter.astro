@@ -1,18 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import espressoCupImg from '../assets/img/photo-m28989985-1200.webp';
+import roastSampleImg from '../assets/img/photo-m147143898-1200.webp';
 import ArrowIcon from './ArrowIcon.astro';
 import BrandMark from './BrandMark.astro';
 import { SITE, buildWhatsAppUrl } from '../data/roastery';
 ---
-<footer class="footer closing ground-brand" id="order" aria-labelledby="close-h">
+<footer class="footer closing footer--blazak ground-brand" id="order" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div>
-          <h2 id="close-h">Pesan biji kopi atau mampir</h2>
-          <p class="t-lead">Kirim ke seluruh Indonesia atau ambil langsung di Kalibaru.</p>
-        </div>
+    <div class="footer-top">
+      <div class="footer-top__cta">
+        <h2 id="close-h">Pesan biji kopi atau mampir ke Kalibaru</h2>
+        <p class="t-lead">Pengiriman ke seluruh Indonesia dari sangrai terbaru setiap minggu, atau ambil langsung di roastery kami.</p>
         <a
           class="btn btn--primary"
           href={buildWhatsAppUrl()}
@@ -22,34 +20,35 @@ import { SITE, buildWhatsAppUrl } from '../data/roastery';
           {SITE.ctaLabel}<ArrowIcon />
         </a>
       </div>
-      <div class="close__media">
+
+      <div class="footer-top__media">
         <Image
-          src={espressoCupImg}
-          widths={[640, 1200]}
-          sizes="100vw"
-          alt="Cangkir putih menampung aliran espresso dari portafilter"
+          src={roastSampleImg}
+          widths={[560, 960, 1200]}
+          sizes="(max-width: 1023px) 100vw, 40vw"
+          alt="Sampel biji kopi sangrai segar di dalam alat pengambil sampel roaster"
           loading="lazy"
           decoding="async"
           data-source="library-057"
-          data-subject="bar"
-          style="object-position: 62% 62%"
+          data-subject="roast"
         />
       </div>
     </div>
+
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <BrandMark />
-          <address class="footer__address">{SITE.shortAddress}</address>
+          <BrandMark tone="light" />
+          <address class="footer__address" style="font-style: normal; color: var(--sienna-soft);">{SITE.shortAddress}</address>
         </div>
         <div class="span-4 start-5 stack-4">
           <h3>Navigasi</h3>
           <ul class="footer__list">
-            <li><a href="/#visit">Kunjungi</a></li>
-            <li><a href="/#products">Produk</a></li>
-            <li><a href="/#beans">Biji sangrai</a></li>
+            <li><a href="/#products">Koleksi</a></li>
+            <li><a href="/#beans">Varian &amp; seduh</a></li>
             <li><a href="/#story">Cerita</a></li>
-            <li><a href="/#filosofi">Filosofi</a></li>
+            <li><a href="/#visit">Kunjungi</a></li>
+            <li><a href="/#filosofi">Cara sangrai</a></li>
           </ul>
         </div>
         <div class="span-4 start-9 stack-4">
@@ -64,14 +63,15 @@ import { SITE, buildWhatsAppUrl } from '../data/roastery';
                 WhatsApp {SITE.whatsappDisplay}
               </a>
             </li>
-            <li data-assumed>Senin – Sabtu, 08.00 – 17.00</li>
-            <li data-assumed>Minggu, 09.00 – 15.00</li>
+            <li data-assumed>Senin – Sabtu, 08.00 – 17.00 WIB</li>
+            <li data-assumed>Minggu, 09.00 – 15.00 WIB</li>
           </ul>
         </div>
       </div>
+
       <div class="footer__legal">
         <span>&copy; 2026 {SITE.name}</span>
-        <a class="credits" href="/credits">Photographs via Wikimedia Commons</a>
+        <a class="footer__credits-link" href="/credits">Kredit foto</a>
       </div>
     </div>
   </div>

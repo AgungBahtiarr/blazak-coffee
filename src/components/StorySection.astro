@@ -1,27 +1,51 @@
 ---
 import { Image } from 'astro:assets';
-import roastSampleImg from '../assets/img/photo-m147143898-1200.webp';
+import botanicalPlateImg from '../assets/img/botanical-plate.webp';
 ---
-<section class="section" id="story" aria-labelledby="story-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6 stack-4">
-      <h2 id="story-h">Cerita robusta Kalibaru</h2>
-      <p class="t-lead">Blazak Coffee menyangrai kopi dalam jumlah kecil langsung di Kalibaru, Banyuwangi, dengan fokus pada biji robusta dari dataran tinggi setempat.</p>
-      <p class="t-body">Ceri kopi dipetik merah dan difermentasi tertutup seperti proses wine agar karakter rasa buah matang muncul bersih tanpa menutupi bodi khas robusta. Tersedia dalam biji utuh maupun giling sesuai alat seduh Anda.</p>
-      <p><a class="link" href="#filosofi">Baca cara kami menyangrai</a></p>
+<section class="section section--flow" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-copy">
+        <h2 id="story-h">Cerita kopi Kalibaru</h2>
+        <p class="t-lead">
+          Blazak Coffee menyangrai kopi dalam jumlah kecil langsung di Kalibaru, Banyuwangi — menghadirkan enam varian pilihan: Robusta, Arabica, Liberica, Luwak Liar, Lanang, dan Wine.
+        </p>
+        <p class="t-body muted">
+          Setiap motif daun, bunga, dan buah kopi pada kemasan kami terinspirasi langsung dari kebun Kalibaru. Ceri dipetik merah lalu diolah dengan proses natural maupun fermentasi tertutup seperti wine agar manis alaminya jernih tanpa menghilangkan karakter bodi tiap variannya.
+        </p>
+        <dl class="story-facts" style="margin: 0;">
+          <div class="story-fact">
+            <dt>Asal biji</dt>
+            <dd>Kalibaru</dd>
+          </div>
+          <div class="story-fact">
+            <dt>Jadwal sangrai</dt>
+            <dd>Mingguan</dd>
+          </div>
+          <div class="story-fact">
+            <dt>Pilihan kopi</dt>
+            <dd>6 varian</dd>
+          </div>
+        </dl>
+        <p style="margin-top: 6px;">
+          <a class="link" href="#filosofi">Baca cara kami menyangrai</a>
+        </p>
+      </div>
+
+      <div class="story-plate">
+        <div class="story-plate__inner">
+          <Image
+            src={botanicalPlateImg}
+            widths={[600, 960, 1200]}
+            sizes="(max-width: 1023px) 100vw, 48vw"
+            alt="Ilustrasi botani garis sepia berisi ranting, bunga, daun, dan biji kopi khas kemasan Blazak Coffee"
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="illustration"
+          />
+        </div>
+      </div>
     </div>
-    <figure class="pl-photo span-6 start-7" style="--pl-r: 1">
-      <Image
-        src={roastSampleImg}
-        widths={[600, 1200]}
-        sizes="(max-width: 1023px) 100vw, 50vw"
-        alt="Sampel biji kopi yang baru matang dipanggang di depan drum roaster"
-        loading="lazy"
-        decoding="async"
-        data-source="library-057"
-        data-subject="roast"
-        style="object-position: 45% 50%"
-      />
-    </figure>
   </div>
 </section>
